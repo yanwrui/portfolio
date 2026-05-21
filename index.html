@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0B0708" />
+<meta name="description" content="阿睿 ARUI · UI Designer · 成都 · 个人作品集" />
+<title>ARUI · UI Designer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* ===== Seed tokens (Nudge-controlled) ===== */
+    --seed-bg:#0B0708;
+    --seed-surface:#14100F;
+    --seed-fg:#F5EFE6;
+    --seed-primary:#FF7A1A;      /* amber */
+    --seed-accent:#FFB36B;       /* warm peach */
+    --seed-muted:#8A7F76;
+    --seed-radius:18px;
+    --seed-density:1;            /* 0.9 compact – 1.15 airy */
+
+    /* ===== Derived tokens ===== */
+    --bg:var(--seed-bg);
+    --surface:var(--seed-surface);
+    --surface-2:color-mix(in srgb, var(--seed-surface) 70%, var(--seed-bg));
+    --surface-glass:color-mix(in srgb, var(--seed-surface) 60%, transparent);
+    --fg:var(--seed-fg);
+    --fg-soft:color-mix(in srgb, var(--seed-fg) 70%, var(--seed-bg));
+    --fg-muted:var(--seed-muted);
+    --primary:var(--seed-primary);
+    --primary-soft:color-mix(in srgb, var(--seed-primary) 24%, transparent);
+    --accent:var(--seed-accent);
+    --border:rgba(245,239,230,0.08);
+    --border-strong:rgba(245,239,230,0.16);
+    --glow-a:color-mix(in srgb, var(--seed-primary) 70%, transparent);
+    --glow-b:color-mix(in srgb, var(--seed-accent) 60%, transparent);
+
+    --radius:var(--seed-radius);
+    --radius-sm:calc(var(--seed-radius) * 0.5);
+    --radius-pill:999px;
+
+    --space-1:calc(4px * var(--seed-density));
+    --space-2:calc(8px * var(--seed-density));
+    --space-3:calc(12px * var(--seed-density));
+    --space-4:calc(16px * var(--seed-density));
+    --space-5:calc(24px * var(--seed-density));
+    --space-6:calc(32px * var(--seed-density));
+    --space-7:calc(48px * var(--seed-density));
+    --space-8:calc(72px * var(--seed-density));
+    --space-9:calc(112px * var(--seed-density));
+
+    --font-display:"Manrope","Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --font-body:"Inter","Manrope",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+
+    --shadow-card:0 1px 0 rgba(255,255,255,0.04) inset, 0 24px 60px -24px rgba(0,0,0,0.6);
+    --shadow-card-hover:0 1px 0 rgba(255,255,255,0.08) inset, 0 30px 80px -20px rgba(255,122,26,0.18), 0 30px 80px -20px rgba(0,0,0,0.7);
+
+    /* Display title gradient stops */
+    --grad-display-1:#FFFAF2;
+    --grad-display-2:#FFE3C0;
+    /* SVG silhouette palette */
+    --silh-body-1:#0E0807;
+    --silh-body-2:#06040A;
+    --silh-hair:#08060A;
+    --silh-face-stroke:#1a0e08;
+    --rim-1:#FFB36B;
+    --rim-2:#FF7A1A;
+    --halo-1:#FFC58A;
+    --halo-2:#FF7A1A;
+    /* CTA primary text */
+    --primary-ink:#1a0e05;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:var(--font-body);
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  a{ color:inherit; text-decoration:none; }
+  img{ display:block; max-width:100%; }
+  ::selection{ background:var(--primary-soft); color:var(--fg); }
+  :focus-visible{ outline:2px solid var(--primary); outline-offset:3px; border-radius:6px; }
+
+  /* ===== Background ambient grain ===== */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:3px 3px;
+    pointer-events:none;
+    z-index:1;
+    mix-blend-mode:overlay;
+  }
+
+  /* ===== Layout shell ===== */
+  .shell{ max-width:1280px; margin:0 auto; padding:0 var(--space-6); position:relative; z-index:2; }
+  @media (max-width:640px){ .shell{ padding:0 var(--space-5); } }
+
+  /* ===== Nav ===== */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:saturate(160%) blur(14px);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    background:color-mix(in srgb, var(--bg) 75%, transparent);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    display:inline-flex; align-items:center; gap:var(--space-3);
+    font-family:var(--font-display); font-weight:800; letter-spacing:-0.01em;
+  }
+  .brand-mark{
+    width:32px; height:32px; border-radius:10px;
+    background:linear-gradient(135deg, var(--primary), var(--accent));
+    color:var(--primary-ink); display:grid; place-items:center;
+    font-size:13px; font-weight:800; letter-spacing:-0.02em;
+    box-shadow:0 6px 18px -6px var(--primary-soft);
+  }
+  .brand-name{ font-size:15px; }
+  .brand-name span{ color:var(--fg-muted); font-weight:500; margin-left:6px; }
+  .nav-links{ display:flex; align-items:center; gap:var(--space-5); }
+  .nav-links a{
+    font-size:13px; color:var(--fg-soft); font-weight:500;
+    letter-spacing:0.02em;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{ color:var(--fg); }
+  .nav-cta{
+    padding:8px 16px;
+    border-radius:var(--radius-pill);
+    background:var(--fg);
+    color:var(--bg);
+    font-weight:600; font-size:13px; letter-spacing:0.01em;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover{ transform:translateY(-1px); box-shadow:0 10px 24px -10px rgba(245,239,230,0.4); }
+  @media (max-width:780px){
+    .nav-links{ display:none; }
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    padding:var(--space-8) 0 var(--space-7);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("assets/hero-bg.png") no-repeat center/cover;
+    background-position:62% 35%;
+    pointer-events:none;
+    z-index:0;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--bg) 92%, transparent) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 26%, color-mix(in srgb, var(--bg) 28%, transparent) 48%, transparent 62%),
+      linear-gradient(180deg, transparent 55%, var(--bg) 100%);
+    pointer-events:none;
+    z-index:1;
+  }
+  .hero > *{ position:relative; z-index:2; }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:var(--space-7);
+    align-items:center;
+  }
+  .hero-copy{ max-width:720px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:6px 12px;
+    border:1px solid var(--border-strong);
+    border-radius:var(--radius-pill);
+    background:color-mix(in srgb, var(--surface) 70%, transparent);
+    color:var(--fg-soft);
+    font-size:12px; font-weight:500;
+    letter-spacing:0.08em; text-transform:uppercase;
+  }
+  .eyebrow .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:#7ee787;
+    box-shadow:0 0 12px #7ee787;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(56px, 8vw, 96px);
+    line-height:0.98;
+    letter-spacing:-0.035em;
+    margin:var(--space-5) 0 var(--space-3);
+    background:linear-gradient(180deg, var(--grad-display-1) 0%, var(--grad-display-2) 60%, color-mix(in srgb, var(--accent) 80%, var(--fg))  100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero h1 .accent{
+    color:var(--primary);
+    background:none;
+    -webkit-background-clip:unset; background-clip:unset;
+  }
+  .hero .sub{
+    font-size:clamp(15px, 1.6vw, 18px);
+    color:var(--fg-soft);
+    max-width:38ch;
+    margin:0 0 var(--space-5);
+  }
+  .hero .lead{
+    color:var(--fg-muted);
+    font-size:15px; line-height:1.7;
+    max-width:46ch;
+    margin:0 0 var(--space-6);
+  }
+  .role-line{
+    display:inline-flex; align-items:center; gap:var(--space-3);
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(15px, 1.5vw, 18px);
+    color:var(--fg);
+    letter-spacing:-0.005em;
+  }
+  .role-line .sep{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--primary);
+    box-shadow:0 0 14px var(--primary);
+  }
+  .contact-chips{
+    display:flex; flex-wrap:wrap; gap:var(--space-3);
+  }
+  .chip{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:10px 14px;
+    border:1px solid var(--border-strong);
+    border-radius:var(--radius-pill);
+    background:color-mix(in srgb, var(--surface) 80%, transparent);
+    font-size:13px;
+    color:var(--fg-soft);
+    transition:border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .chip:hover{ color:var(--fg); border-color:color-mix(in srgb, var(--primary) 60%, var(--border-strong)); transform:translateY(-1px); }
+  .chip svg{ width:14px; height:14px; color:var(--primary); }
+
+  /* ===== Hero portrait (photo + ambient glow, blended into page) ===== */
+  .portrait{
+    position:relative;
+    aspect-ratio:4/5;
+    width:100%;
+    max-width:540px;
+    margin-left:auto;
+  }
+  .portrait .glow{
+    position:absolute; inset:-14%;
+    pointer-events:none;
+    z-index:0;
+    filter:blur(0.5px);
+  }
+  .portrait .glow::before,
+  .portrait .glow::after{
+    content:""; position:absolute; border-radius:50%;
+    filter:blur(80px);
+    opacity:0.85;
+    animation:driftA 16s ease-in-out infinite;
+  }
+  .portrait .glow::before{
+    width:72%; height:72%;
+    left:8%; top:8%;
+    background:radial-gradient(circle at 50% 50%, var(--glow-a) 0%, transparent 70%);
+    mix-blend-mode:screen;
+  }
+  .portrait .glow::after{
+    width:54%; height:54%;
+    right:0%; bottom:4%;
+    background:radial-gradient(circle at 50% 50%, var(--glow-b) 0%, transparent 70%);
+    animation:driftB 20s ease-in-out infinite;
+    mix-blend-mode:screen;
+  }
+  @keyframes driftA{
+    0%,100%{ transform:translate3d(0,0,0) scale(1); }
+    50%{ transform:translate3d(-3%,-4%,0) scale(1.08); }
+  }
+  @keyframes driftB{
+    0%,100%{ transform:translate3d(0,0,0) scale(1); }
+    50%{ transform:translate3d(4%,-2%,0) scale(0.94); }
+  }
+  .portrait .portrait-photo{
+    position:relative;
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:62% 38%;
+    display:block;
+    z-index:1;
+    filter:contrast(1.04) saturate(1.05);
+    -webkit-mask-image:
+      radial-gradient(ellipse 95% 100% at 58% 50%, #000 38%, rgba(0,0,0,0.92) 62%, rgba(0,0,0,0.35) 86%, rgba(0,0,0,0) 100%);
+    mask-image:
+      radial-gradient(ellipse 95% 100% at 58% 50%, #000 38%, rgba(0,0,0,0.92) 62%, rgba(0,0,0,0.35) 86%, rgba(0,0,0,0) 100%);
+  }
+  .portrait .scrim{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(140% 80% at 78% 28%, transparent 35%, color-mix(in srgb, var(--bg) 55%, transparent) 100%),
+      linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--bg) 80%, transparent) 100%),
+      linear-gradient(90deg, color-mix(in srgb, var(--bg) 70%, transparent) 0%, transparent 22%, transparent 80%, color-mix(in srgb, var(--bg) 85%, transparent) 100%);
+    pointer-events:none;
+    z-index:2;
+    mix-blend-mode:multiply;
+  }
+  .portrait .rim{
+    position:absolute; inset:0;
+    pointer-events:none;
+    z-index:3;
+    background:radial-gradient(circle at 75% 35%, color-mix(in srgb, var(--accent) 35%, transparent) 0%, transparent 45%);
+    mix-blend-mode:screen;
+    opacity:0.6;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .portrait .glow::before, .portrait .glow::after{ animation:none; }
+  }
+  @media (max-width:960px){
+    .portrait{ margin-left:0; max-width:440px; aspect-ratio:1/1; }
+    .portrait .portrait-photo{ object-position:60% 35%; }
+  }
+
+  /* ===== Stat bar ===== */
+  .stats{
+    margin-top:var(--space-7);
+    padding:var(--space-5) var(--space-6);
+    border-top:1px dashed var(--border-strong);
+    border-bottom:1px dashed var(--border-strong);
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0,1fr));
+    gap:var(--space-5);
+  }
+  @media (max-width:780px){
+    .stats{ grid-template-columns:repeat(2, minmax(0,1fr)); padding:var(--space-5) var(--space-4); }
+  }
+  .stat{
+    display:flex; flex-direction:column; gap:6px;
+    position:relative;
+  }
+  .stat + .stat::before{
+    content:""; position:absolute; left:calc(var(--space-5) * -1); top:50%;
+    transform:translateY(-50%);
+    width:1px; height:60%;
+    background:repeating-linear-gradient(180deg, var(--border-strong) 0 4px, transparent 4px 8px);
+  }
+  .stat-value{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(22px, 3vw, 30px);
+    color:var(--fg);
+    letter-spacing:-0.02em;
+    font-variant-numeric:tabular-nums;
+  }
+  .stat-value em{ color:var(--primary); font-style:normal; }
+  .stat-label{
+    font-size:12px;
+    color:var(--fg-muted);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+
+  /* ===== Section ===== */
+  section{ padding:120px 0; position:relative; z-index:2; }
+  .section-head{
+    display:flex; align-items:end; justify-content:space-between;
+    gap:var(--space-5);
+    margin-bottom:var(--space-7);
+    flex-wrap:wrap;
+  }
+  .section-eyebrow{
+    font-size:12px; color:var(--primary);
+    letter-spacing:0.18em; text-transform:uppercase;
+    font-weight:600;
+    margin-bottom:var(--space-3);
+  }
+  .section-title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(28px, 4vw, 46px);
+    line-height:1.1;
+    letter-spacing:-0.025em;
+    margin:0 0 var(--space-3);
+    color:var(--fg);
+  }
+  .section-title em{
+    font-style:normal;
+    background:linear-gradient(120deg, var(--primary), var(--accent));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .section-desc{
+    color:var(--fg-muted);
+    max-width:54ch;
+    font-size:15px;
+  }
+  .section-link{
+    font-size:13px; color:var(--fg-soft);
+    display:inline-flex; align-items:center; gap:6px;
+    border-bottom:1px solid var(--border-strong);
+    padding-bottom:2px;
+    transition:color .2s, border-color .2s;
+  }
+  .section-link:hover{ color:var(--primary); border-color:var(--primary); }
+
+  /* ===== Works grid (featured – horizontal cards) ===== */
+  .work-grid{
+    display:flex; flex-direction:column;
+    gap:var(--space-6);
+  }
+  .work-card{
+    display:grid;
+    grid-template-columns:0.48fr 0.52fr;
+    background:linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    position:relative;
+    transition:transform .35s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .35s;
+    box-shadow:var(--shadow-card);
+  }
+  @media (max-width:780px){
+    .work-card{ grid-template-columns:1fr; }
+  }
+  .work-card:hover{
+    transform:translateY(-4px);
+    border-color:color-mix(in srgb, var(--primary) 60%, var(--border-strong));
+    box-shadow:var(--shadow-card-hover);
+  }
+  .work-cover{
+    position:relative;
+    aspect-ratio:4/3;
+    overflow:hidden;
+    background:color-mix(in srgb, var(--surface-2) 60%, var(--bg));
+  }
+  .work-cover img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .6s ease;
+  }
+  .work-card:hover .work-cover img{ transform:scale(1.04); }
+  .work-cover::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 50%, rgba(11,7,8,0.5) 100%);
+    pointer-events:none;
+  }
+  .work-cover .tag{
+    position:absolute; top:14px; left:14px;
+    padding:6px 10px;
+    border-radius:var(--radius-pill);
+    background:color-mix(in srgb, var(--bg) 70%, transparent);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    color:var(--fg);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-weight:600;
+    border:1px solid var(--border-strong);
+    z-index:2;
+  }
+  .work-body{
+    padding:var(--space-6) var(--space-6);
+    display:flex; flex-direction:column; justify-content:center;
+    gap:var(--space-3);
+  }
+  .work-title{
+    font-family:var(--font-display);
+    font-size:clamp(20px, 2.2vw, 26px); font-weight:700;
+    letter-spacing:-0.015em;
+    color:var(--fg);
+    margin:0;
+    line-height:1.2;
+  }
+  .work-meta{
+    display:flex; align-items:center; gap:var(--space-4);
+    font-size:13px; color:var(--fg-muted);
+    font-variant-numeric:tabular-nums;
+  }
+  .work-meta svg{ width:13px; height:13px; flex-shrink:0; opacity:0.65; }
+  .work-meta .sep{ width:3px; height:3px; border-radius:50%; background:var(--fg-muted); opacity:0.5; }
+  .work-desc{
+    font-size:14px; color:var(--fg-soft); line-height:1.6;
+    max-width:42ch;
+  }
+  .work-cta{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12px; color:var(--fg-soft);
+    letter-spacing:0.06em; text-transform:uppercase; font-weight:600;
+    transition:color .2s;
+    margin-top:var(--space-2);
+  }
+  .work-card:hover .work-cta{ color:var(--primary); }
+
+  /* ===== All-works gallery (宫格) ===== */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:var(--space-4);
+  }
+  @media (max-width:960px){ .gallery-grid{ grid-template-columns:repeat(2, 1fr); } }
+  @media (max-width:560px){ .gallery-grid{ grid-template-columns:1fr; } }
+  .gallery-card{
+    display:flex; flex-direction:column;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    overflow:hidden;
+    transition:transform .3s ease, border-color .25s, box-shadow .3s;
+  }
+  .gallery-card:hover{
+    transform:translateY(-3px);
+    border-color:color-mix(in srgb, var(--primary) 50%, var(--border-strong));
+    box-shadow:0 16px 48px -16px rgba(0,0,0,0.5);
+  }
+  .gallery-thumb{
+    position:relative;
+    aspect-ratio:4/3;
+    overflow:hidden;
+    background:var(--surface-2);
+  }
+  .gallery-thumb img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .gallery-card:hover .gallery-thumb img{ transform:scale(1.06); }
+  .gallery-thumb::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 60%, rgba(11,7,8,0.7) 100%);
+    pointer-events:none;
+  }
+  .gallery-thumb .tag{
+    position:absolute; bottom:10px; left:10px;
+    padding:4px 8px;
+    border-radius:var(--radius-pill);
+    background:color-mix(in srgb, var(--bg) 70%, transparent);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    color:var(--fg);
+    font-size:10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-weight:600;
+    border:1px solid var(--border-strong);
+    z-index:2;
+  }
+  .gallery-info{
+    padding:var(--space-4);
+    display:flex; align-items:center; justify-content:space-between;
+    gap:var(--space-3);
+  }
+  .gallery-info h4{
+    font-family:var(--font-display);
+    font-size:13px; font-weight:600;
+    letter-spacing:-0.005em;
+    color:var(--fg);
+    margin:0;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .gallery-info .yr{
+    font-size:11px; color:var(--fg-muted);
+    font-variant-numeric:tabular-nums;
+    flex-shrink:0;
+  }
+
+  /* ===== About ===== */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:var(--space-7);
+    align-items:start;
+  }
+  @media (max-width:880px){ .about-grid{ grid-template-columns:1fr; } }
+  .about p{
+    font-size:clamp(16px, 1.6vw, 18px);
+    color:var(--fg-soft);
+    line-height:1.7;
+    margin:0 0 var(--space-4);
+  }
+  .about p strong{ color:var(--fg); font-weight:600; }
+  .skill-tags{
+    display:flex; flex-wrap:wrap; gap:var(--space-2);
+    margin-top:var(--space-5);
+  }
+  .skill-tags .chip{ padding:8px 14px; font-size:12px; }
+  .about-side{
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:var(--space-6);
+    background:linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 50%, var(--bg)) 100%);
+    position:relative;
+    overflow:hidden;
+  }
+  .about-side::before{
+    content:"";
+    position:absolute;
+    width:240px; height:240px;
+    right:-60px; top:-60px;
+    background:radial-gradient(circle, var(--glow-a) 0%, transparent 70%);
+    filter:blur(40px);
+    pointer-events:none;
+  }
+  .about-side h3{
+    font-family:var(--font-display);
+    margin:0 0 var(--space-4);
+    font-size:14px;
+    color:var(--primary);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    font-weight:600;
+    position:relative;
+  }
+  .focus-list{
+    list-style:none; padding:0; margin:0;
+    display:flex; flex-direction:column; gap:var(--space-3);
+    position:relative;
+  }
+  .focus-list li{
+    display:flex; align-items:start; gap:var(--space-3);
+    font-size:14px; color:var(--fg-soft);
+    line-height:1.5;
+  }
+  .focus-list li svg{
+    width:14px; height:14px; flex-shrink:0; color:var(--primary);
+    margin-top:3px;
+  }
+
+  /* ===== Contact ===== */
+  .contact{
+    text-align:center;
+    padding:var(--space-9) 0;
+    position:relative;
+  }
+  .contact::before{
+    content:"";
+    position:absolute; inset:auto 0 0 0; top:0;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--border-strong), transparent);
+  }
+  .contact .glow-blob{
+    position:absolute; inset:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .contact .glow-blob::before{
+    content:""; position:absolute;
+    left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    width:60%; height:200%;
+    background:radial-gradient(ellipse at center, var(--glow-a) 0%, transparent 60%);
+    filter:blur(80px);
+    opacity:0.6;
+  }
+  .contact h2{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(36px, 6vw, 64px);
+    line-height:1.05;
+    letter-spacing:-0.035em;
+    margin:0 auto var(--space-4);
+    max-width:18ch;
+    position:relative;
+    background:linear-gradient(180deg, var(--grad-display-1) 0%, color-mix(in srgb, var(--accent) 80%, var(--fg)) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .contact p{
+    color:var(--fg-muted);
+    max-width:46ch;
+    margin:0 auto var(--space-6);
+    font-size:15px;
+    position:relative;
+  }
+  .contact-cta{
+    display:inline-flex; gap:var(--space-3); flex-wrap:wrap; justify-content:center;
+    position:relative;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 22px;
+    border-radius:var(--radius-pill);
+    font-weight:600; font-size:14px;
+    letter-spacing:0.01em;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .2s, box-shadow .2s, background .2s, color .2s, border-color .2s;
+    font-family:var(--font-body);
+  }
+  .btn svg{ width:16px; height:16px; }
+  .btn-primary{
+    background:linear-gradient(180deg, var(--primary), color-mix(in srgb, var(--primary) 80%, #000));
+    color:#1a0e05;
+    box-shadow:0 14px 40px -14px var(--primary);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 22px 50px -16px var(--primary); }
+  .btn-ghost{
+    background:color-mix(in srgb, var(--surface) 80%, transparent);
+    color:var(--fg);
+    border-color:var(--border-strong);
+  }
+  .btn-ghost:hover{ border-color:var(--primary); color:var(--primary); transform:translateY(-2px); }
+  .btn .meta{
+    font-family:var(--font-display);
+    font-variant-numeric:tabular-nums;
+    color:inherit;
+    opacity:0.85;
+    font-weight:500;
+    font-size:13px;
+  }
+
+  /* ===== Toast ===== */
+  .toast{
+    position:fixed;
+    top:28px; left:50%;
+    transform:translate(-50%, -20px);
+    background:var(--fg);
+    color:var(--bg);
+    padding:10px 18px;
+    border-radius:var(--radius-pill);
+    font-size:13px; font-weight:600;
+    box-shadow:0 18px 40px -18px rgba(0,0,0,0.6);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    z-index:100;
+  }
+  .toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+  /* ===== Footer ===== */
+  footer{
+    border-top:1px solid var(--border);
+    padding:var(--space-6) 0;
+    color:var(--fg-muted);
+    font-size:13px;
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center; gap:var(--space-5); flex-wrap:wrap;
+  }
+  .footer-inner a{ color:var(--fg-soft); transition:color .2s; }
+  .footer-inner a:hover{ color:var(--primary); }
+  .footer-links{ display:flex; gap:var(--space-5); }
+
+  /* ===== Scroll reveal ===== */
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ===== Particle canvas ===== */
+  .particle-canvas{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.55;
+  }
+  @media (prefers-reduced-motion: reduce){ .particle-canvas{ display:none; } }
+
+  /* ===== Cursor glow ===== */
+  .cursor-glow{
+    position:fixed;
+    left:0; top:0;
+    width:420px; height:420px;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:9999;
+    transform:translate(-50%, -50%);
+    background:radial-gradient(circle, color-mix(in srgb, var(--primary) 28%, transparent) 0%, color-mix(in srgb, var(--accent) 10%, transparent) 35%, transparent 70%);
+    filter:blur(28px);
+    opacity:0;
+    transition:opacity .35s ease;
+    mix-blend-mode:screen;
+  }
+  body:hover .cursor-glow{ opacity:1; }
+  @media (prefers-reduced-motion: reduce){ .cursor-glow{ display:none; } }
+  @media (pointer: coarse){ .cursor-glow{ display:none; } }
+
+</style>
+</head>
+<body>
+
+<canvas class="particle-canvas" id="particle-canvas" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+<header class="nav" data-component="nav">
+  <div class="shell nav-inner">
+    <a href="#top" class="brand" aria-label="ARUI Home">
+      <span class="brand-mark">AR</span>
+      <span class="brand-name">ARUI<span>· Portfolio</span></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#works">精选</a>
+      <a href="#all-works">全部作品</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+      <a href="https://www.zcool.com.cn/u/18830528" target="_blank" rel="noopener">站酷</a>
+    </nav>
+    <a class="nav-cta" href="#contact">联系我 →</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" data-component="hero" aria-label="个人介绍">
+    <div class="shell">
+      <div class="hero-grid" data-component="hero-grid" style="margin-top:120px;margin-bottom:120px;">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>2026 · Open for selected projects</span>
+          <h1 style="font-size:96px;padding-top:20px;padding-bottom:20px;">I'm <span class="accent">ARUI</span>.<br/>UI/UE Designer</h1>
+          <p class="sub">6 年数字产品设计经验 · 服务过 Web、APP、车载 HMI、数藏与品牌项目，常驻成都。</p>
+          <p class="lead">擅长从产品目标出发，把复杂业务转译成有温度、可落地的界面：从信息架构、交互流程到视觉系统，一并交付。</p>
+          <div class="contact-chips" aria-label="联系方式">
+            <a class="chip" href="mailto:ywr.yan@qq.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              ywr.yan@qq.com
+            </a>
+            <button class="chip" type="button" data-copy="yanwrui" aria-label="复制微信号 yanwrui">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/><path d="M3 21c0-3 2.5-6 6-6"/></svg>
+              微信 yanwrui
+            </button>
+            <a class="chip" href="https://www.zcool.com.cn/u/18830528" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3 12 12"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+              ZCool 主页
+            </a>
+          </div>
+        </div>
+
+
+      </div>
+
+      <!-- ===== STAT BAR ===== -->
+      <div class="stats reveal" data-component="stat-bar" aria-label="信息概览">
+        <div class="stat">
+          <div class="stat-value"><em>6+</em></div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">6</div>
+          <div class="stat-label">Selected Works</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">UI · APP · HMI</div>
+          <div class="stat-label">Domains</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">Chengdu</div>
+          <div class="stat-label">Based In</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WORKS (精选 3 大卡片) ===== -->
+  <section id="works" class="shell" data-component="works" aria-label="精选作品" style="margin-top: 120px; margin-bottom: 120px;">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow">Featured Work · 精选</div>
+        <h2 class="section-title">把每一个项目当作 <em>一次表达</em></h2>
+        <p class="section-desc">这 3 个项目最能代表我当前的设计方向与输出水平。点击卡片会在新标签页打开站酷完整项目页。</p>
+      </div>
+    </div>
+
+    <div class="work-grid" data-component="work-grid">
+      <a class="work-card reveal" href="https://www.zcool.com.cn/work/ZNzMzNzE1NTI=.html" target="_blank" rel="noopener" aria-label="JunyStar Web Design 详情，新标签页打开">
+        <div class="work-cover">
+          <span class="tag">Web Design</span>
+          <span class="year">2025</span>
+          <img referrerpolicy="no-referrer" loading="lazy" alt="JunyStar Web Design 作品封面" src="https://img.zcool.cn/community/69ca0ca586e7bp8sef9087620.png?x-oss-process=image%2Fresize%2Cm_fill%2Cw_520%2Ch_390%2Climit_1%2Fauto-orient%2C1%2Fsharpen%2C100%2Fquality%2Cq_80&k=f0e2e036f66061e7cadcc4f01e8cabfd&t=6a0d8adb" />
+        </div>
+        <div class="work-body">
+          <h3 class="work-title">JunyStar · Web Design</h3>
+          <span class="work-cta">查看详情 ↗</span>
+        </div>
+      </a>
+
+      <a class="work-card reveal" href="https://www.zcool.com.cn/work/ZNjc2MTM5NDQ=.html" target="_blank" rel="noopener" aria-label="数藏交流平台 Digital Link 详情，新标签页打开">
+        <div class="work-cover">
+          <span class="tag">Product UI</span>
+          <span class="year">2024</span>
+          <img referrerpolicy="no-referrer" loading="lazy" alt="数藏交流平台 Digital Link 封面" src="https://img.zcool.cn/community/031fovecdy8oufiyrwdhlbc3231.png?x-oss-process=image%2Fresize%2Cm_fill%2Cw_520%2Ch_390%2Climit_1%2Fauto-orient%2C1%2Fsharpen%2C100%2Fquality%2Cq_80&k=2841b5c03676e7d21524d12c362ec430&t=6a0d8adb" />
+        </div>
+        <div class="work-body">
+          <h3 class="work-title">数藏交流平台 · Digital Link</h3>
+          <span class="work-cta">查看详情 ↗</span>
+        </div>
+      </a>
+
+      <a class="work-card reveal" href="https://www.zcool.com.cn/work/ZNjczMjEzMjg=.html" target="_blank" rel="noopener" aria-label="HMI Concept Design 2023 详情，新标签页打开">
+        <div class="work-cover">
+          <span class="tag">Automotive HMI</span>
+          <span class="year">2023</span>
+          <img referrerpolicy="no-referrer" loading="lazy" alt="HMI Concept Design 2023 封面" src="https://img.zcool.cn/community/031ntfqe48b0q6namycrn1n3334.png?x-oss-process=image%2Fresize%2Cm_fill%2Cw_520%2Ch_390%2Climit_1%2Fauto-orient%2C1%2Fsharpen%2C100%2Fquality%2Cq_80&k=6fbf2f4f5af3214abdc152e1eba07ccd&t=6a0d8adb" />
+        </div>
+        <div class="work-body">
+          <h3 class="work-title">HMI Concept Design · 2023</h3>
+          <span class="work-cta">查看详情 ↗</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== ALL WORKS (宫格) ===== -->
+  <section id="all-works" class="shell" data-component="all-works" aria-label="所有作品" style="margin-top: 120px; margin-bottom: 120px; padding-top: 120px; padding-bottom: 120px;">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow">All Work · 所有作品</div>
+        <h2 class="section-title">更多项目 <em>一览</em></h2>
+        <p class="section-desc">完整作品列表，覆盖 Web、APP、HMI 与视觉整理。</p>
+      </div>
+      <a class="section-link" href="https://www.zcool.com.cn/u/18830528" target="_blank" rel="noopener">在 ZCool 查看全部 ↗</a>
+    </div>
+
+    <div class="gallery-grid" data-component="gallery-grid">
+      <a class="gallery-card reveal" href="https://www.zcool.com.cn/work/ZNzMzNzE1NTI=.html" target="_blank" rel="noopener">
+        <div class="gallery-thumb">
+          <img referrerpolicy="no-referrer" loading="lazy" alt="JunyStar Web Design" src="https://img.zcool.cn/community/69ca0ca586e7bp8sef9087620.png?x-oss-process=image%2Fresize%2Cm_fill%2Cw_520%2Ch_390%2Climit_1%2Fauto-orient%2C1%2Fsharpen%2C100%2Fquality%2Cq_80&k=f0e2e036f66061e7cadcc4f01e8cabfd&t=6a0d8adb" />
+          <span class="tag">Web</span>
+        </div>
+        <div class="gallery-info"><h4>JunyStar · Web Design</h4><span class="yr">2025</span></div>
+      </a>
+
+      <a class="gallery-card reveal" href="https://www.zcool.com.cn/work/ZNzAyMjkyNDA=.html" target="_blank" rel="noopener">
+        <div class="gallery-thumb">
+          <img referrerpolicy="no-referrer" loading="lazy" alt="2024 季度部分作品整理" src="https://img.zcool.cn/community/66bf132e37386x3wd6phr45216.png?x-oss-process=image%2Fresize%2Cm_fill%2Cw_520%2Ch_390%2Climit_1%2Fauto-orient%2C1%2Fsharpen%2C100%2Fquality%2Cq_80&k=645c40ec740fc4c19f316c0f16d7c3ae&t=6a0d8adb" />
+          <span class="tag">UI Collection</span>
+        </div>
+        <div class="gallery-info"><h4>2024 季度部分作品整理</h4><span class="yr">2024</span></div>
+      </a>
+
+      <a class="gallery-card reveal" href="https://www.zcool.com.cn/work/ZNjc2MTM5NDQ=.html" target="_blank" rel="noopener">
+        <div class="gallery-thumb">
+          <img referrerpolicy="no-referrer" loading="lazy" alt="数藏交流平台 Digital Link" src="https://img.zcool.cn/community/031fovecdy8oufiyrwdhlbc3231.png?x-oss-process=image%2Fresize%2Cm_fill%2Cw_520%2Ch_390%2Climit_1%2Fauto-orient%2C1%2Fsharpen%2C100%2Fquality%2Cq_80&k=2841b5c03676e7d21524d12c362ec430&t=6a0d8adb" />
+          <span class="tag">Product UI</span>
+        </div>
+        <div class="gallery-info"><h4>数藏交流平台 · Digital Link</h4><span class="yr">2024</span></div>
+      </a>
+
+      <a class="gallery-card reveal" href="https://www.zcool.com.cn/work/ZNjc1NjA4MDA=.html" target="_blank" rel="noopener">
+        <div class="gallery-thumb">
+          <img referrerpolicy="no-referrer" loading="lazy" alt="It's Me APP" src="https://img.zcool.cn/community/031j5civkdef3ol4oro08tq3536.png?x-oss-process=image%2Fresize%2Cm_fill%2Cw_520%2Ch_390%2Climit_1%2Fauto-orient%2C1%2Fsharpen%2C100%2Fquality%2Cq_80&k=7e4ef2e1ea1326588ed9f6833852986b&t=6a0d8adb" />
+          <span class="tag">APP UI</span>
+        </div>
+        <div class="gallery-info"><h4>It's Me · APP</h4><span class="yr">2024</span></div>
+      </a>
+
+      <a class="gallery-card reveal" href="https://www.zcool.com.cn/work/ZNjczMjEzMjg=.html" target="_blank" rel="noopener">
+        <div class="gallery-thumb">
+          <img referrerpolicy="no-referrer" loading="lazy" alt="HMI Concept Design 2023" src="https://img.zcool.cn/community/031ntfqe48b0q6namycrn1n3334.png?x-oss-process=image%2Fresize%2Cm_fill%2Cw_520%2Ch_390%2Climit_1%2Fauto-orient%2C1%2Fsharpen%2C100%2Fquality%2Cq_80&k=6fbf2f4f5af3214abdc152e1eba07ccd&t=6a0d8adb" />
+          <span class="tag">HMI</span>
+        </div>
+        <div class="gallery-info"><h4>HMI Concept Design · 2023</h4><span class="yr">2023</span></div>
+      </a>
+
+      <a class="gallery-card reveal" href="https://www.zcool.com.cn/work/ZNjQ0Mjk2MDA=.html" target="_blank" rel="noopener">
+        <div class="gallery-thumb">
+          <img referrerpolicy="no-referrer" loading="lazy" alt="2022 设计作品合集" src="https://img.zcool.cn/community/0311esuwxi9z9bpryney0e93332.png?x-oss-process=image%2Fresize%2Cm_fill%2Cw_520%2Ch_390%2Climit_1%2Fauto-orient%2C1%2Fsharpen%2C100%2Fquality%2Cq_80&k=8b3973cabaa8eea77106508e5d08ed7e&t=6a0d8adb" />
+          <span class="tag">UI Collection</span>
+        </div>
+        <div class="gallery-info"><h4>2022 设计作品合集</h4><span class="yr">2022</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="shell about" data-component="about" aria-label="关于我">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow">About</div>
+        <h2 class="section-title">在 <em>产品</em> 与 <em>视觉</em> 之间</h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>我是 <strong>阿睿（ARUI）</strong>，一名 UI / 交互设计师，常驻成都，已经在数字产品设计这件事上摸索了 6 年多。</p>
+        <p>合作过的方向包括 Web 官网、消费类 APP、车载 HMI 概念设计以及数藏类产品。每次拿到需求，我习惯先把它拆回到「用户、业务、技术」三件事上，再决定视觉应该往哪走。</p>
+        <p>对我来说，设计不止是好看的界面，更是一种持续的判断力 —— 在大小取舍、信息密度、节奏与情绪之间，找到那个让产品和人都更舒服的解。</p>
+        <div class="skill-tags">
+          <span class="chip">UI / 视觉</span>
+          <span class="chip">交互设计</span>
+          <span class="chip">Web Design</span>
+          <span class="chip">APP UI</span>
+          <span class="chip">车载 HMI</span>
+          <span class="chip">品牌 &amp; 视觉系统</span>
+        </div>
+      </div>
+
+      <aside class="about-side reveal">
+        <h3>当下专注</h3>
+        <ul class="focus-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+            把复杂的中后台 / 行业产品做得更直觉
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+            车载 / HMI 多端体验与场景化交互
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+            可落地的设计系统与组件化思维
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+            动效与微交互打磨产品质感
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="contact shell" data-component="contact" aria-label="联系我" style="margin-top: 120px; margin-bottom: 120px;">
+    <div class="glow-blob" aria-hidden="true"></div>
+    <h2 class="reveal">想聊聊一个<br/>新项目？</h2>
+    <p class="reveal">我目前接受 2026 下半年的中长期合作或单项目委托。把你的想法发到下面，我会在 48 小时内回复。</p>
+    <div class="contact-cta reveal">
+      <a class="btn btn-primary" href="mailto:ywr.yan@qq.com?subject=Hi%20ARUI%2C%20about%20a%20project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        给我发邮件
+        <span class="meta">ywr.yan@qq.com</span>
+      </a>
+      <button class="btn btn-ghost" type="button" data-copy="yanwrui">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        复制微信号
+        <span class="meta">yanwrui</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<footer data-component="footer">
+  <div class="shell footer-inner">
+    <div>© 2026 ARUI · Designed &amp; built in Chengdu</div>
+    <div class="footer-links">
+      <a href="https://www.zcool.com.cn/u/18830528" target="_blank" rel="noopener">ZCool</a>
+      <a href="mailto:ywr.yan@qq.com">Email</a>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">已复制到剪贴板</div>
+
+<script>
+  // ===== Click-to-copy (WeChat) =====
+  const toast = document.getElementById('toast');
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(()=>toast.classList.remove('show'), 1600);
+  }
+  async function copyText(text){
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      return true;
+    } catch(e){ return false; }
+  }
+  document.querySelectorAll('[data-copy]').forEach(el => {
+    el.addEventListener('click', async () => {
+      const value = el.getAttribute('data-copy');
+      const ok = await copyText(value);
+      showToast(ok ? `已复制微信号 ${value}` : `复制失败，请手动添加 ${value}`);
+    });
+  });
+
+  // ===== Scroll reveal =====
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e => {
+        if (e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  // ===== Soft parallax on hero glow (respect reduced-motion) =====
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce){
+    const portrait = document.querySelector('.portrait');
+    if (portrait){
+      const glow = portrait.querySelector('.glow');
+      portrait.addEventListener('pointermove', (e) => {
+        const r = portrait.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        glow.style.transform = `translate3d(${x*12}px, ${y*12}px, 0)`;
+      });
+      portrait.addEventListener('pointerleave', () => { glow.style.transform = ''; });
+    }
+  }
+
+  // ===== Particle background =====
+  (function(){
+    const canvas = document.getElementById('particle-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+    const COUNT = 72;
+    const COLORS = ['#FF7A1A','#FFB36B','#F5EFE6','#D4A574'];
+
+    function resize(){
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    class Particle {
+      constructor(){
+        this.reset(true);
+      }
+      reset(initial){
+        this.x = Math.random() * W;
+        this.y = initial ? Math.random() * H : H + 10;
+        this.vx = (Math.random() - 0.5) * 0.35;
+        this.vy = -(Math.random() * 0.25 + 0.12);
+        this.size = Math.random() * 1.6 + 0.4;
+        this.alpha = Math.random() * 0.45 + 0.12;
+        this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        this.phase = Math.random() * Math.PI * 2;
+        this.freq = Math.random() * 0.008 + 0.003;
+      }
+      update(){
+        this.x += this.vx + Math.sin(this.phase) * 0.15;
+        this.y += this.vy;
+        this.phase += this.freq;
+        this.alpha += Math.sin(this.phase * 2.5) * 0.003;
+        if (this.y < -10 || this.x < -20 || this.x > W + 20) this.reset(false);
+      }
+      draw(){
+        const a = Math.max(0.05, Math.min(0.7, this.alpha));
+        ctx.globalAlpha = a;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < COUNT; i++) particles.push(new Particle());
+
+    let frame = 0;
+    function loop(){
+      ctx.clearRect(0, 0, W, H);
+      for (let p of particles){
+        p.update();
+        p.draw();
+      }
+      frame++;
+      if (frame % 4 === 0){
+        for (let p of particles){
+          if (Math.random() < 0.02) p.alpha = Math.random() * 0.5 + 0.15;
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  })();
+
+  // ===== Cursor glow =====
+  (function(){
+    const glow = document.getElementById('cursor-glow');
+    if (!glow) return;
+    let mx = -500, my = -500, cx = -500, cy = -500;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    document.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+    document.addEventListener('mouseenter', () => { glow.style.opacity = '1'; });
+    function follow(){
+      cx += (mx - cx) * 0.12;
+      cy += (my - cy) * 0.12;
+      glow.style.left = cx + 'px';
+      glow.style.top = cy + 'px';
+      requestAnimationFrame(follow);
+    }
+    follow();
+  })();
+</script>
+
+</body>
+</html>
